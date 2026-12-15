@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block hero %}{% endblock %}
+{% block wrapclass %} narrow{% endblock %}
+{% block content %}
+{% from "_icons.html" import ico %}
+<section class="panel auth">
+  <header class="panel-head"><span class="head-ico">{{ ico('lock-keyhole') }}</span><div><h2>Admin Login</h2><p>Log in to register players and verify them on the ground.</p></div></header>
+  <form method="post" action="/login" class="panel-body" autocomplete="off">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Username <input type="text" name="username" required autofocus autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+    <label>Password <input type="password" name="password" required autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+    <button class="btn btn-primary wide" type="submit">Log in</button>
+  </form>
+</section>
+<p class="muted center">Are you a player? <a href="/player-register">Register here</a></p>
+{% endblock %}

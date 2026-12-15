@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block hero %}{% endblock %}
+{% block wrapclass %} narrow{% endblock %}
+{% block content %}
+{% from "_icons.html" import ico %}
+<section class="panel auth">
+  <header class="panel-head"><span class="head-ico">{{ ico('alert') }}</span><div><h2>{{ title }}</h2></div></header>
+  <div class="panel-body"><p>{{ message }}</p></div>
+</section>
+{% endblock %}

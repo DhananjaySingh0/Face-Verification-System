@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+{% from "_icons.html" import ico %}
+<section class="panel" id="app" data-mode="register" data-url="{{ api_url }}" data-max-bytes="{{ max_bytes }}">
+  <header class="panel-head">
+    <span class="head-ico">{{ ico('user-plus') }}</span>
+    <div><h2>{{ "Player Self Registration" if public else "Player Registration" }}</h2><p>Register your face with player details</p></div>
+    <span class="pill" id="step-pill">Step 1 of 3</span>
+  </header>
+  <div class="panel-body reg-grid">
+    <div class="step is-active" id="step1">
+      <span class="step-num">1</span>
+      <div class="step-body">
+        <h3>Player Details</h3><p class="step-sub">Enter player information</p>
+        <label>Full name
+          <input type="text" id="name" maxlength="100" placeholder="Enter name" autocomplete="off">
+          <small class="hint">As on the player's ID.</small>
+        </label>
+        <label>Phone number
+          <input type="tel" id="phone" maxlength="18" value="+91 " placeholder="+91 9876543210" autocomplete="off" inputmode="tel">
+          <small class="hint">Country code first, then the mobile number. India: 10 digits.</small>
+        </label>
+      </div>
+    </div>
+
+    <div class="step cam-step" id="step2">
+      <span class="step-num">2</span>
+      <div class="step-body">
+        <h3>Live Face Capture</h3><p class="step-sub">Take a live photo using camera</p>
+        <div class="cam" id="camera-box">
+          <video id="video" playsinline muted></video>
+          <img id="preview" alt="Captured image">
+          <div class="cam-idle">{{ ico('scan-face') }}<span>Camera is off</span></div>
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <span class="live"><i></i>Live</span>
+          <span class="scanline"></span>
+        </div>
+        <canvas id="canvas" hidden></canvas>
+        <p class="tips">Only the player in the frame. Face clearly visible, good light, look straight at the camera.</p>
+        <div class="btn-row">
+          <button type="button" id="btn-start" class="btn btn-primary">{{ ico('camera') }}<span id="start-label">Open Camera</span></button>
+          <button type="button" id="btn-flip" class="btn btn-ghost" hidden>{{ ico('refresh') }}<span>Switch Camera</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" id="step3">
+      <span class="step-num">3</span>
+      <div class="step-body">
+        <h3>Save Registration</h3><p class="step-sub">Your face will be securely stored</p>
+        <button type="button" id="btn-go" class="btn btn-gold wide">{{ ico('check') }}<span>Save &amp; Register</span></button>
+        <div id="busy" class="status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <p class="privacy">{{ ico('shield-check') }}<span>Your face data is encrypted and used only for player verification.</span></p>
+</section>
+<section class="panel res-panel" id="result" hidden></section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/face-capture.js"></script>
+<script src="/static/js/simple.js"></script>
+{% endblock %}

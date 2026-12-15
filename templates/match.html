@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+{% from "_icons.html" import ico %}
+<section class="panel" id="app" data-mode="match" data-url="/api/match" data-max-bytes="{{ max_bytes }}">
+  <header class="panel-head">
+    <span class="head-ico">{{ ico('shield-check') }}</span>
+    <div><h2>Live Face Verification</h2><p>Show your face for verification</p></div>
+    <span class="pill" id="step-pill">Live check</span>
+  </header>
+  <div class="panel-body ver-grid">
+    <div class="ver-left">
+      <label>Player ID <span class="opt">(optional)</span>
+        <input type="number" id="pid" min="1" placeholder="Enter player ID" inputmode="numeric" autocomplete="off">
+        <small class="hint">Leave empty to find the player from the face alone. With an ID, the face is checked against that player.</small>
+      </label>
+      <div id="details" class="details" hidden></div>
+      <div class="cam" id="camera-box">
+        <video id="video" playsinline muted></video>
+        <img id="preview" alt="Captured image">
+        <div class="cam-idle">{{ ico('scan-face') }}<span>Camera is off</span></div>
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <span class="live"><i></i>Live</span>
+        <span class="scanline"></span>
+      </div>
+      <canvas id="canvas" hidden></canvas>
+      <div class="btn-row">
+        <button type="button" id="btn-start" class="btn btn-primary">{{ ico('camera') }}<span id="start-label">Open Camera</span></button>
+        <button type="button" id="btn-flip" class="btn btn-ghost" hidden>{{ ico('refresh') }}<span>Switch Camera</span></button>
+      </div>
+      <button type="button" id="btn-go" class="btn btn-gold wide">{{ ico('shield-check') }}<span>Verify Player</span></button>
+      <div id="busy" class="status" role="status" aria-live="polite"></div>
+    </div>
+    <div class="ver-right">
+      <div class="res-idle" id="idle">{{ ico('scan-face') }}<h3>Ready to verify</h3><p>Open the camera, take a live photo and the result appears here.</p></div>
+      <div id="result" hidden></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/face-capture.js"></script>
+<script src="/static/js/simple.js"></script>
+{% endblock %}

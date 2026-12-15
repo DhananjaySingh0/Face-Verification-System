@@ -1,0 +1,80 @@
+{% from "_icons.html" import ico, sprite %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf" content="{{ csrf }}">
+  <title>{{ title }} - PCL Face ID</title>
+  <link rel="stylesheet" href="/static/css/face.css">
+</head>
+<body>
+{{ sprite() }}
+<header class="topbar">
+  <a class="brand" href="{{ '/register' if staff else '/player-register' }}" aria-label="PCL Corporate World Cup">
+    <img class="brand-logo" src="/static/img/logo.png" alt="Corporate World Cup">
+  </a>
+  {% if staff %}
+  <nav class="nav" aria-label="Main">
+    {% set links = [('register','/register','Register Player','user'), ('match','/player-verify','Verify Player','shield-check'), ('players','/players','All Players','users')] %}
+    {% for key, href, label, icon in links %}
+      <a href="{{ href }}"{% if active == key %} class="active" aria-current="page"{% endif %}>{{ ico(icon) }}<span>{{ label }}</span></a>
+    {% endfor %}
+  </nav>
+  <div class="account">
+    <span class="avatar" title="{{ staff.username }}">{{ ico('user') }}</span>
+    {% if staff.username and not request.session.get('staff_id') %}{% else %}
+    <form method="post" action="/logout" class="inline">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button type="submit" class="logout">Logout</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endif %}
+</header>
+
+{% block hero %}
+<section class="hero-band">
+  <div class="hero-art" aria-hidden="true">
+    <span class="bokeh b1"></span><span class="bokeh b2"></span><span class="bokeh b3"></span><span class="bokeh b4"></span><span class="bokeh b5"></span>
+    <svg class="swoosh" viewBox="0 0 400 300" preserveAspectRatio="none"><path class="sw-gold" d="M400 40C300 40 190 120 130 300H190C240 170 320 90 400 80z"/><path class="sw-blue" d="M400 110C330 120 260 190 230 300H290C320 220 360 170 400 160z"/></svg>
+    <svg class="batter" viewBox="0 -12 210 312"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M136 50 180 -2" stroke-width="10"/>
+      <path d="M100 82 122 64 136 50" stroke-width="13"/><path d="M100 84 120 94 136 52" stroke-width="13"/>
+      <path d="M100 64 95 142" stroke-width="34"/>
+      <path d="M96 142 120 186 123 252" stroke-width="17"/><path d="M96 142 80 192 58 250" stroke-width="17"/></g>
+      <circle cx="100" cy="42" r="17"/><path d="M82 40a18 18 0 0 1 36 0v4H82z"/><path d="M118 40h14v6h-14z"/></svg>
+  </div>
+  <div class="wrap hero-inner">
+    <span class="hero-shield">{{ ico('scan-face') }}</span>
+    <div>
+      <h1 class="hero-sub">Player Identity &amp; Live Face Verification System</h1>
+      <p class="hero-tag"><b>Register once</b><i></i>Verify instantly</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+<main class="wrap main{% block wrapclass %}{% endblock %}">
+  {% if staff and calibration %}
+    <div class="alert alert-warn"><strong>Calibration mode:</strong> no match threshold is configured, so every face match goes to manual review. Calibrate first (see README).</div>
+  {% endif %}
+  {% for f in flashes %}
+    <div class="alert {{ 'alert-error' if f.type == 'error' else 'alert-ok' }}">{{ f.msg }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-foot">
+  <ul class="feats wrap">
+    <li>{{ ico('zap') }}<span>Fast Verification</span></li>
+    <li>{{ ico('shield-check') }}<span>Secure &amp; Encrypted</span></li>
+    <li>{{ ico('clipboard-check') }}<span>Manual Check for Close Matches</span></li>
+    <li>{{ ico('trophy') }}<span>Fair Play for All</span></li>
+  </ul>
+  <p class="foot-brand"><span>Corporate World Cup</span></p>
+</footer>
+<script src="/static/js/common.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

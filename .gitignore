@@ -1,0 +1,11 @@
+# secrets and local machine files
+.env
+certs/
+# runtime: own Python, packages, face models, caches
+.python/
+venv/
+models/
+__pycache__/
+*.pyc
+.DS_Store
+calibration_report.csv
